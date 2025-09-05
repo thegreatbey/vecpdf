@@ -1,0 +1,3 @@
+*.cursor
+*/comment-rules.mdc
+/node_modules

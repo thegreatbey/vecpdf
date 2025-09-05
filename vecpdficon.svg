@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  vecpdf — lean SVG icon
+  WHY this design:
+    - Page outline with a folded corner => instantly reads as "document/PDF"
+    - Three connected nodes => "vectors/embeddings"
+    - Uses 'currentColor' so the icon inherits color from surrounding text (great for dark/light themes)
+  WHAT is inside:
+    - Single-page outline with a corner fold
+    - Two connecting lines and three nodes
+  NOTES:
+    - No fonts used (pure shapes), so it renders consistently everywhere.
+    - Minimal attributes to keep the file small.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title>vecpdf logo</title>
+
+  <!-- Page with folded corner (stroke-only, no fill) -->
+  <g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Page outline with top-right fold -->
+    <path d="M20 12 H88 L108 32 V116 H20 Z"/>
+    <!-- Fold hint line -->
+    <path d="M88 12 L108 32"/>
+    
+    <!-- Connection lines (representing a tiny vector graph) -->
+    <path d="M44 56 L74 76"/>
+    <path d="M74 76 L96 52"/>
+  </g>
+
+  <!-- Nodes (filled so they pop) -->
+  <g fill="currentColor">
+    <circle cx="44" cy="56" r="5"/>
+    <circle cx="74" cy="76" r="5"/>
+    <circle cx="96" cy="52" r="5"/>
+  </g>
+</svg>

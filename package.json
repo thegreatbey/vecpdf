@@ -1,0 +1,54 @@
+{
+  "name": "vecpdf",
+  "version": "0.0.0",
+  "description": "CLI tool to process PDFs and create local vector databases using ChromaDB",
+  "main": "index.js",
+  "bin": {
+    "vecpdf": "bin/cli.js"
+  },
+  "scripts": {
+    "start": "node bin/cli.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "files": [
+    "LICENSE",
+    "README.md",
+    "package.json",
+    "index.js",
+    "bin/",
+    "src/",
+    "vecpdficon.svg"
+  ],
+  "keywords": [
+    "cli",
+    "pdf",
+    "vector",
+    "chroma",
+    "chromadb",
+    "embeddings",
+    "pdf-extraction",
+    "text-extraction",
+    "semantic-search",
+    "local-vector-db",
+    "offline",
+    "rag",
+    "nlp",
+    "document-search",
+    "pymupdf",
+    "tiktoken"
+  ],
+  "author": "TheGreatBey",
+  "contributors": "Cavani21",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "chromadb": "^1.8.1",
+    "commander": "^11.1.0",
+    "fs-extra": "^11.2.0",
+    "ora": "^5.4.1"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "type": "commonjs"
+}

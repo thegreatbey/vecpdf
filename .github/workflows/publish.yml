@@ -1,0 +1,67 @@
+name: Publish
+
+on:
+  push:
+    branches: [main]
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    # Concurrency prevents two runs for the same ref (branch or tag) from
+    # publishing at the same time. If a new run starts, the previous one
+    # on the same ref is cancelled to avoid duplicate publishes.
+    concurrency:
+      group: publish-${{ github.ref }}
+      cancel-in-progress: true
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+          # always-auth makes npm use the token for all npm commands. This helps
+          # if you ever install private packages or need auth during npm view.
+          # It is safe for public packages and avoids auth surprises later.
+          always-auth: true
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build project
+        run: npm run build
+
+      - name: Run tests
+        run: npm test
+
+      - name: Sanity check package contents
+        run: npm pack --dry-run
+
+      - name: Skip if version already published
+        id: check
+        # We check the exact version on npm. If it already exists, we skip.
+        # This is safer than comparing against the latest tag only, because
+        # prereleases or older versions may already be published even if not latest.
+        run: |
+          PKG=$(node -p "require('./package.json').name")
+          VER=$(node -p "require('./package.json').version")
+          if npm view "$PKG@$VER" version >/dev/null 2>&1; then
+            echo "Version $VER already exists on npm. Skipping publish."
+            echo "skip=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Publish package
+        if: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && steps.check.outputs.skip != 'true' }}
+        run: npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
