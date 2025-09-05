@@ -1,6 +1,6 @@
 {
   "name": "vecpdf",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "CLI tool to process PDFs and create local vector databases using ChromaDB",
   "main": "index.js",
   "bin": {
