@@ -1,3 +1,34 @@
 *.cursor
 */comment-rules.mdc
-/node_modules
+
+# dependencies
+/node_modules/
+
+# build output (we publish dist via npm "files", but don't commit it)
+# "files" in package.json ensures dist/ is still included in the npm tarball
+/dist/
+
+# local environment files you might create while testing
+.env
+.env.*.snap
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# npm pack artifacts
+*.tgz
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# editors (optional — keep if you don't want to commit local settings)
+/.vscode/
+
+# archives (optional)
+*.zip
